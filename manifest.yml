@@ -1,0 +1,20 @@
+modules:
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: phishguard-hello-world-portal-request-detail-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: phishguard
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/ce51c337-2ed5-4369-a15a-d59c39f0849c
