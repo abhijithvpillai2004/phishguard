@@ -1,20 +1,25 @@
 {
-  "name": "jira-service-management-portal-request-detail-panel-ui-kit",
-  "version": "1.1.54-next.4",
+  "name": "phishguard",
+  "version": "2.0.0",
   "main": "index.js",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "lint": "eslint src/**/*"
+    "lint": "eslint src --ext .js,.jsx",
+    "test": "node --test tests/ml.test.js"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "eslint": "^8.56.0",
     "eslint-plugin-react-hooks": "^4.6.0"
   },
   "dependencies": {
+    "@forge/api": "^8.6.0",
     "@forge/bridge": "7.4.0-next.4",
+    "@forge/kvs": "^2.1.4",
     "@forge/react": "12.6.0-next.2",
     "@forge/resolver": "2.0.2",
     "react": "^18.2.0"
-  }
+  },
+  "description": "Forge app for Jira Service Management that flags phishing links in requests, using a BiLSTM-Transformer model that runs inside the app."
 }

@@ -1,20 +1,115 @@
 modules:
+  # Shown to the customer on the portal request page.
   jiraServiceManagement:portalRequestDetailPanel:
-    - key: phishguard-hello-world-portal-request-detail-panel
-      resource: main
+    - key: phishguard-portal-panel
+      resource: panel
       resolver:
         function: resolver
       render: native
-      title: phishguard
+      title: Link safety check
+  # Shown to agents in the issue view.
+  jira:issuePanel:
+    - key: phishguard-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: PhishGuard link check
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  # Settings page for Jira administrators.
+  jira:adminPage:
+    - key: phishguard-admin-page
+      resource: admin
+      resolver:
+        function: resolver
+      render: native
+      title: PhishGuard
+  # Lets agents search requests with JQL, e.g. issue.property[phishguard-scan].status = "flagged".
+  jira:entityProperty:
+    - key: phishguard-scan-index
+      entityType: issue
+      propertyKey: phishguard-scan
+      values:
+        - path: status
+          type: string
+        - path: flagged
+          type: number
+  # Automatic scan when a request is created, commented on, or its description edited.
+  trigger:
+    - key: phishguard-issue-trigger
+      function: on-issue-event
+      events:
+        - avi:jira:created:issue
+        - avi:jira:commented:issue
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+  # Rovo agent that agents can chat with.
+  rovo:agent:
+    - key: phishguard-agent
+      name: PhishGuard
+      description: Checks links in support requests and pasted messages and explains which ones look like phishing.
+      prompt: |
+        You are PhishGuard, a careful security assistant for service desk agents.
+        When the user shares text, an email or links, call "check-links" with that text.
+        When the user asks about the request they are looking at, call "scan-this-request".
+        For every link, state the verdict (likely phishing, suspicious, unverified, looks fine, safe)
+        and the reason in one short sentence. Links marked flagged are written defanged
+        (hxxp, [.]); keep them defanged and never tell the user to open them.
+        "Unverified" means the site address alone cannot be judged, so suggest checking the domain age
+        or asking the sender. Be brief and plain. Never claim a link is guaranteed safe.
+      conversationStarters:
+        - Check the links in this request
+        - Is this email safe? I will paste it
+        - What should I do with a suspicious link?
+      actions:
+        - check-links
+        - scan-this-request
+  action:
+    - key: check-links
+      name: Check links in text
+      function: check-links-fn
+      actionVerb: GET
+      description: Finds every link in the given text and returns a verdict and reason for each.
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: The email or message text that contains the links to check.
+    - key: scan-this-request
+      name: Scan this request
+      function: scan-request-fn
+      actionVerb: GET
+      description: Checks all links in the Jira request the user is currently viewing.
+      inputs:
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Not needed. Leave empty.
   function:
     - key: resolver
       handler: index.handler
+    - key: on-issue-event
+      handler: index.onIssueEvent
+    - key: check-links-fn
+      handler: index.checkLinks
+    - key: scan-request-fn
+      handler: index.scanThisRequest
 resources:
-  - key: main
-    path: src/frontend/index.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
 app:
   runtime:
     name: nodejs24.x
-    memoryMB: 256
+    memoryMB: 512
     architecture: arm64
   id: ari:cloud:ecosystem::app/ce51c337-2ed5-4369-a15a-d59c39f0849c
