@@ -19,6 +19,7 @@
     "@forge/kvs": "^2.1.4",
     "@forge/react": "12.6.0-next.2",
     "@forge/resolver": "2.0.2",
+    "@forge/teamwork-graph": "^5.5.0",
     "react": "^18.2.0"
   },
   "description": "Forge app for Jira Service Management that flags phishing links in requests, using a BiLSTM-Transformer model that runs inside the app."

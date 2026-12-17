@@ -44,6 +44,22 @@ modules:
         - avi:jira:updated:issue
       filter:
         ignoreSelf: true
+  # Publishes flagged-link records to the Teamwork Graph so Rovo and search can use them.
+  graph:connector:
+    - key: phishguard-findings
+      name: PhishGuard findings
+      icons:
+        light: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+        dark: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      objectTypes:
+        - atlassian:document
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: append
+        supportsIncrementalSync: false
+      datasource:
+        onConnectionChange:
+          function: on-connection-change
   # Rovo agent that agents can chat with.
   rovo:agent:
     - key: phishguard-agent
@@ -53,6 +69,7 @@ modules:
         You are PhishGuard, a careful security assistant for service desk agents.
         When the user shares text, an email or links, call "check-links" with that text.
         When the user asks about the request they are looking at, call "scan-this-request".
+        When asked which requests are flagged, call "list-flagged-requests"; for totals call "security-summary".
         For every link, state the verdict (likely phishing, suspicious, unverified, looks fine, safe)
         and the reason in one short sentence. Links marked flagged are written defanged
         (hxxp, [.]); keep them defanged and never tell the user to open them.
@@ -65,6 +82,17 @@ modules:
       actions:
         - check-links
         - scan-this-request
+        - list-flagged-requests
+        - security-summary
+  # MCP server: the same tools can be used by Rovo and by outside AI clients that an admin allows.
+  rovo:mcp:
+    - key: phishguard-mcp
+      name: PhishGuard link safety
+      tools:
+        - check-links
+        - scan-this-request
+        - list-flagged-requests
+        - security-summary
   action:
     - key: check-links
       name: Check links in text
@@ -88,6 +116,28 @@ modules:
           type: string
           required: false
           description: Not needed. Leave empty.
+    - key: list-flagged-requests
+      name: List flagged requests
+      function: list-flagged-fn
+      actionVerb: GET
+      description: Lists the Jira requests that PhishGuard has flagged for dangerous links.
+      inputs:
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Not needed. Leave empty.
+    - key: security-summary
+      name: Security summary
+      function: summary-fn
+      actionVerb: GET
+      description: Totals of requests scanned, links checked and links flagged by PhishGuard.
+      inputs:
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Not needed. Leave empty.
   function:
     - key: resolver
       handler: index.handler
@@ -97,6 +147,12 @@ modules:
       handler: index.checkLinks
     - key: scan-request-fn
       handler: index.scanThisRequest
+    - key: on-connection-change
+      handler: index.onConnectionChange
+    - key: list-flagged-fn
+      handler: index.listFlaggedRequests
+    - key: summary-fn
+      handler: index.securitySummary
 resources:
   - key: panel
     path: src/frontend/panel.jsx
@@ -107,6 +163,9 @@ permissions:
     - read:jira-work
     - write:jira-work
     - storage:app
+    - read:object:jira
+    - write:object:jira
+    - delete:object:jira
 app:
   runtime:
     name: nodejs24.x

@@ -5,6 +5,7 @@ import { kvs } from '@forge/kvs';
 
 import { Pipeline, extractUrls, textFromAdf } from './ml/pipeline';
 import { registeredDomain } from './ml/tokenize';
+import { publishFinding } from './graph';
 
 // Verdicts that mean "do not click".
 export const FLAGGED = new Set(['likely_phishing', 'suspicious', 'blocked']);
@@ -197,6 +198,7 @@ export async function processRequest(issueKey) {
   if (flagged.length && (!previous || previous.fingerprint !== fingerprint)) {
     if (settings.autoComment) await addInternalComment(issueKey, flagged);
     if (settings.autoLabel) await addLabel(issueKey);
+    await publishFinding(issueKey, flagged);
   }
   await recordStats(issueKey, scan.results);
   return scan;
