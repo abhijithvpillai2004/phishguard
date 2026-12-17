@@ -136,7 +136,12 @@ class Pipeline {
     }
     const s = this.scorer(url);
     res.score = Math.round(s * 10000) / 10000;
-    if (s >= this.threshold) {
+    if (s >= this.threshold && popular) {
+      // Trusted domain: the path alone pushed the score up. Do not alarm, but do not call it safe either.
+      res.verdict = "unverified";
+      res.score = null; // a trusted site: showing the raw score would only confuse
+      res.reason = `${rd} is a well-known site. Shared links on trusted sites can still be abused, so check who sent it.`;
+    } else if (s >= this.threshold) {
       res.verdict = "likely_phishing"; res.reason = `model score ${s.toFixed(2)} >= ${this.threshold.toFixed(2)}`;
     } else {
       const look = popular ? null : this.lookalike(rd);

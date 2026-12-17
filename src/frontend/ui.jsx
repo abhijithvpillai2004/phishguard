@@ -46,7 +46,7 @@ export const Banner = ({ summary }) => {
   if (summary.unverified > 0) {
     return (
       <SectionMessage appearance="warning" title="No dangerous links found, but some could not be verified">
-        <Text><Strong>{summary.unverified}</Strong> link(s) point to a site the model cannot judge from its address alone. Check them before clicking.</Text>
+        <Text><Strong>{summary.unverified}</Strong> link(s) could not be verified from the address alone. Check them before clicking.</Text>
       </SectionMessage>
     );
   }
