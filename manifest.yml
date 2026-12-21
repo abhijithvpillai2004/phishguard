@@ -167,6 +167,10 @@ permissions:
     - write:object:jira
     - delete:object:jira
 app:
+  rovo:
+    tag: phishgrd
+    description: Checks links in Jira Service Management requests and flags likely phishing links, with a reason.
+    keywords: ["phishing", "link-check", "security", "service-desk", "url-safety"]
   runtime:
     name: nodejs24.x
     memoryMB: 512
