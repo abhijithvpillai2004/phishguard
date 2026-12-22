@@ -1,6 +1,6 @@
 // Actions the Rovo agent can call. The agent turns the returned object into a plain-language answer.
 import api, { route } from '@forge/api';
-import { checkText, scanRequest, getStats, LABEL } from './scan';
+import { checkText, scanRequest, getStats, LABEL, PROPERTY_KEY } from './scan';
 
 function plain(scan) {
   return {
@@ -47,8 +47,46 @@ export async function listFlaggedRequests() {
   return { flagged_requests: requests, count: requests.length };
 }
 
-// Aggregate totals only (no request keys or links), recorded by the automatic scan.
+// Aggregate totals for requests the calling user can see, read directly from Jira
+// (entity property phishguard-scan / label phishguard-flagged) so results match across
+// Jira, Confluence, Rovo and external MCP clients despite per-context KVS isolation.
 export async function securitySummary() {
+  try {
+    const jql = `issue.property[${PROPERTY_KEY}].status IN ("flagged", "clean") OR labels = "${LABEL}"`;
+    let requestsScanned = 0;
+    let linksChecked = 0;
+    let linksFlagged = 0;
+    let nextPageToken;
+
+    do {
+      const body = { jql, maxResults: 100, fields: [], properties: [PROPERTY_KEY] };
+      if (nextPageToken) body.nextPageToken = nextPageToken;
+      const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      for (const issue of data.issues || []) {
+        const p = (issue.properties && issue.properties[PROPERTY_KEY]) || {};
+        requestsScanned += 1;
+        linksChecked += Number(p.total) || 0;
+        linksFlagged += Number(p.flagged) || (p.status === 'flagged' ? 1 : 0);
+      }
+      nextPageToken = data.nextPageToken;
+    } while (nextPageToken);
+
+    if (requestsScanned > 0) {
+      return {
+        requests_scanned: requestsScanned,
+        links_checked: linksChecked,
+        links_flagged: linksFlagged,
+      };
+    }
+  } catch (e) {
+    console.warn(`securitySummary Jira lookup failed, falling back to KVS: ${e.message}`);
+  }
   const s = await getStats();
   return {
     requests_scanned: s.requests,

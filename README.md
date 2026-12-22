@@ -6,10 +6,10 @@ Built for the Atlassian Codegeist 2026 hackathon. Category: Apps for Business Te
 
 ## Install
 
-**Installation link:** [Install PhishGuard](https://developer.atlassian.com/console/install/ce51c337-2ed5-4369-a15a-d59c39f0849c?signature=AYABePmmicSJGcDZhW9BiirBS68AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB8M8EeHEtPmV54aTJ5e7HiAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNFja6gCzyBWtNY5ygIBEIA7Kk9AF%2BpwFXLMqimfsvDBFJzYjsm2N27r%2F80ayoRoCJSz1BRLRwusVSbngUhqMEYDb8xXS1983jsDGiUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGLi4QaRCC%2BKnNDJGUarjZOAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMptUhcP5DD3VD%2FYXvAgEQgDvd4kiZKCjKyvRHyMovjDQI2tpTiydGTHQdeVRrc4SG6RRMwyNWtRtiToYSjZI0xRPVC4m54yx5s8MtxAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAfnjsn9EEnjA%2BEokngv1BXAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxXMpi3vDX0cAPhWS4CARCAOxFVpC59dRkL%2FKZdhyXmglUx966UgSvFFde2TksYRktx1Be5iTVoE2%2F17p6xtKJ82rO%2FNl%2F%2BwAwcHOAuAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEkSqJe24gtpL3dUTorX%2B9z%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKbP0Ood3uzSyvzJP9A3xjPCaJkcvl7RRh7rad3b4e4ABUuTuKs1j2ClOy5lMoT9ehEjSqfNuqcbGfgsxl3ZCZfpz8%3D&product=jira)
+**Installation link:** [Install PhishGuard](https://developer.atlassian.com/console/install/ce51c337-2ed5-4369-a15a-d59c39f0849c?signature=AYABeDBt8TxwlBS5wlfkoHNKQpcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBM5xx7OeiEDl4q0KBqGSAQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDMA8XlJbrUDFz5NF6wIBEIA7uEmc%2F8kR%2FBbkmboy%2BUT22gJDEB98p3NzmnQeVRVUjO9mUYAOMyTgZkpZDpdcZwT8Tp4%2B%2F9RUVXsHTOAAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGhkWQS7z2rLUUTVgcT%2B31jAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMlQrUg%2BPQ53SJ5OS5AgEQgDuLxzlGHXg5t%2BJGEn4k%2Bnl%2BIrnQwanxSm0KHcoBruvZhSKjuH1Sog3QykO%2BLW%2BGCsFJimeKP5Oz9JoStQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb5rkczE3p1uR5tDggzFOIAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAx3tgWcF%2FDHNHLhv0MCARCAO1yfBf3eLQleN%2BuI3KJFTIXqLxgPakSDGuoRIsSp6fqIe6K9gU2YhntK2Spjh2hYP7njQvUdzkqu2vyrAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPBeav2WwzNbkd71YZw23zL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJWQSF01bDCZsbZjIFOuWgUgwbdsZot6NAhaBnLWtlbgEAjYpE6CRpnj%2BjLUOkwoce%2FxMtdPSn54nyQNjytj4d%2BHkc%3D&product=jira&product=confluence)
 
 1. Open the link and click **Get app**.
-2. Choose your Jira Service Management site and click **Install**.
+2. Choose your Jira Service Management site (and Confluence too if you want the help page and weekly report) and click **Install**.
 3. That is all: the panels appear on requests, and **PhishGuard** appears under **Jira settings → Apps**.
 
 Try it (do not open the link in the request, it is only text for the test):
@@ -17,9 +17,9 @@ Try it (do not open the link in the request, it is only text for the test):
 1. Open the customer portal and create a request with this description: `Please verify my account here: paypa1-secure-login.com/verify`
 2. On the portal, the request shows a **Link safety check** panel: "1 of 1 link(s) look dangerous".
 3. In the agent view the request has the **PhishGuard link check** panel, an internal comment listing the defanged link, and the label `phishguard-flagged`.
-4. Open **Jira settings → Apps → PhishGuard** to see the overview, allow and block lists, and a box to test any pasted message.
+4. Open **Jira settings → Apps → PhishGuard** to see the overview, allow and block lists, automation switches, a box to test any pasted message, and the **Confluence** tab.
 
-Permissions requested: `read:jira-work` and `write:jira-work` (read the request text, add the internal comment, label and property), `storage:app` (allow/block lists, counters), and the Jira object scopes (`read:object:jira`, `write:object:jira`, `delete:object:jira`) used by the Teamwork Graph connector. The app makes no calls to outside services and is eligible for **Runs on Atlassian**.
+Permissions requested: `read:jira-work` and `write:jira-work` (read the request text, add the internal comment, label and property), `storage:app` (allow/block lists, automation/Confluence settings, counters), the Jira object scopes (`read:object:jira`, `write:object:jira`, `delete:object:jira`) used by the Teamwork Graph connector, and Confluence scopes (`read:space:confluence`, `read:page:confluence`, `write:page:confluence`) used by the optional Confluence help page and weekly report. The app makes no calls to outside services and is eligible for **Runs on Atlassian**.
 
 ## What it does
 
@@ -28,7 +28,8 @@ Permissions requested: `read:jira-work` and `write:jira-work` (read the request 
 | Request in the agent view | A **PhishGuard link check** panel: a verdict and a reason for each link |
 | Request on the customer portal | The same check for the customer (internal comments are never scanned for this view) |
 | Automatically, on create / comment / description edit | An internal comment listing the dangerous links, the label `phishguard-flagged`, and a searchable request property |
-| Jira administration → PhishGuard | Overview of scans, allow list and block list, automation switches, and a box to test any pasted message |
+| Jira administration → PhishGuard | Overview of scans, allow list and block list, automation switches, a box to test any pasted message, and Confluence publishing controls |
+| Confluence (optional) | One-click **How to spot a phishing link** help page, a **flagged links report** (last 7 days, defanged table), and an optional weekly auto-publish trigger |
 | Rovo agent **PhishGuard** | Ask "check the links in this request", "Which requests are flagged?" or paste an email and get a plain-language answer |
 | MCP tools (`rovo:mcp`) | The same capabilities as tools for any MCP client (see below) |
 | Teamwork Graph connector | Flagged requests appear as searchable objects in Teamwork Graph |
@@ -50,9 +51,20 @@ The Rovo agent **PhishGuard** and the MCP server **phishguard-mcp** share four t
 | `check-links` | Checks the links in any pasted text and returns a verdict and reason for each |
 | `scan-this-request` | Scans one request by key |
 | `list-flagged-requests` | Lists requests labelled `phishguard-flagged` that the user can see |
-| `security-summary` | Totals only: scans, flagged requests and verdict counts. No request content is returned |
+| `security-summary` | Totals only: requests scanned, links checked and links flagged. No request content is returned |
 
-Tools run with the permissions of the person asking, so they only see requests that person can see. MCP support in Forge is in preview and must be enabled by a site admin.
+`list-flagged-requests` and `security-summary` query Jira as the calling user, so they only count and show requests that person can see. MCP support in Forge is in preview and must be enabled by a site admin under **Atlassian Administration → Apps → Sites → Connected apps → PhishGuard → Tools → Expose tools to MCP-compatible apps**.
+
+External MCP endpoint (verified with MCP Inspector over OAuth): `https://mcp.atlassian.com/forge/ce51c337-2ed5-4369-a15a-d59c39f0849c`
+
+## Confluence pages and weekly report
+
+If PhishGuard is also installed in Confluence on the same site, open **Jira settings → Apps → PhishGuard → Confluence** to:
+
+- Enter a Confluence **space key** (e.g. `SEC`, or leave blank to use the first global space).
+- Publish (or update) **How to spot a phishing link (PhishGuard)**, a plain-language guide covering phishing signs and verdicts.
+- Publish (or update) a **PhishGuard flagged links report** listing requests labelled `phishguard-flagged` updated in the last 7 days with defanged links.
+- Turn on **Publish the report automatically every week** (runs via Forge `scheduledTrigger`, `interval: week`; requires a space key).
 
 ## Teamwork Graph connector
 
@@ -100,6 +112,7 @@ src/scan.js             scanning, storage, automatic actions
 src/resolvers/          calls from the panels and admin page
 src/triggers.js         automatic scan on create / comment / edit
 src/rovo.js             Rovo agent and MCP tool actions
+src/confluence.js       Confluence help page, report and weekly trigger
 src/graph.js            Teamwork Graph connector
 src/frontend/           panel and admin page (UI Kit)
 src/ml/                 tokenizer, model, rules, weights

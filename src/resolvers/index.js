@@ -2,6 +2,9 @@ import Resolver from '@forge/resolver';
 import {
   scanRequest, checkText, getLists, saveLists, getSettings, saveSettings, getStats, isJiraAdmin,
 } from '../scan';
+import {
+  getConfluenceConfig, saveConfluenceConfig, publishHelpPage, publishReport,
+} from '../confluence';
 
 const resolver = new Resolver();
 
@@ -50,6 +53,27 @@ resolver.define('checkText', async (req) => {
   await requireAdmin();
   const text = String((req.payload && req.payload.text) || '').slice(0, 5000);
   return checkText(text);
+});
+
+// ---- Confluence pages (admin only) ----
+resolver.define('confluenceLoad', async () => {
+  await requireAdmin();
+  return getConfluenceConfig();
+});
+
+resolver.define('confluenceSave', async (req) => {
+  await requireAdmin();
+  return saveConfluenceConfig(req.payload || {});
+});
+
+resolver.define('publishHelp', async () => {
+  await requireAdmin();
+  return publishHelpPage();
+});
+
+resolver.define('publishReport', async () => {
+  await requireAdmin();
+  return publishReport();
 });
 
 export const handler = resolver.getDefinitions();

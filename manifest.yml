@@ -93,6 +93,11 @@ modules:
         - scan-this-request
         - list-flagged-requests
         - security-summary
+  # Publishes the weekly report to Confluence, only when an administrator turned it on.
+  scheduledTrigger:
+    - key: phishguard-weekly-report
+      function: weekly-report-fn
+      interval: week
   action:
     - key: check-links
       name: Check links in text
@@ -153,6 +158,8 @@ modules:
       handler: index.listFlaggedRequests
     - key: summary-fn
       handler: index.securitySummary
+    - key: weekly-report-fn
+      handler: index.weeklyReport
 resources:
   - key: panel
     path: src/frontend/panel.jsx
@@ -166,6 +173,9 @@ permissions:
     - read:object:jira
     - write:object:jira
     - delete:object:jira
+    - read:space:confluence
+    - read:page:confluence
+    - write:page:confluence
 app:
   rovo:
     tag: phishgrd

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
   Box, Button, Heading, Inline, SectionMessage, Spinner, Stack, Tab, TabList, TabPanel, Tabs,
-  Text, TextArea, Toggle, Label, Strong,
+  Text, TextArea, Textfield, Toggle, Label, Strong, Link,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 import { Banner, LinkRow } from './ui';
@@ -80,6 +80,61 @@ const Tester = () => {
   );
 };
 
+// Publishes pages to Confluence. Needs PhishGuard installed in Confluence on the same site.
+const ConfluencePages = () => {
+  const [config, setConfig] = useState(null);
+  const [spaceKey, setSpaceKey] = useState('');
+  const [weekly, setWeekly] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [result, setResult] = useState(null);
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+    invoke('confluenceLoad').then((c) => { setConfig(c); setSpaceKey(c.spaceKey); setWeekly(c.weekly); })
+      .catch(() => setConfig({ spaceKey: '', weekly: false }));
+  }, []);
+
+  const save = (patch) => {
+    const next = { spaceKey, weekly, ...patch };
+    return invoke('confluenceSave', next).then((c) => { setSpaceKey(c.spaceKey); setWeekly(c.weekly); setMsg('Saved.'); return c; })
+      .catch(() => setMsg('Could not save.'));
+  };
+
+  const publish = (kind) => {
+    setBusy(kind); setResult(null);
+    save({}).then(() => invoke(kind))
+      .then(setResult)
+      .catch(() => setResult({ error: 'Could not publish right now.' }))
+      .finally(() => setBusy(''));
+  };
+
+  if (!config) return <Spinner />;
+  return (
+    <Stack space="space.200">
+      <Text>Publish a "how to spot a phishing link" help page, or a report of the requests flagged in the last 7 days, as Confluence pages. This needs PhishGuard to be installed in Confluence on this site.</Text>
+      <Label labelFor="spaceKey">Confluence space key (leave empty to use the first space)</Label>
+      <Textfield id="spaceKey" value={spaceKey} onChange={(e) => setSpaceKey(e.target.value)} placeholder="SEC" />
+      <Inline space="space.100" alignBlock="center">
+        <Toggle id="weekly" isChecked={weekly} onChange={() => { const next = !weekly; setWeekly(next); save({ weekly: next }); }} />
+        <Label labelFor="weekly">Publish the report automatically every week (needs a space key)</Label>
+      </Inline>
+      <Inline space="space.150" alignBlock="center">
+        <Button appearance="primary" onClick={() => publish('publishHelp')} isDisabled={!!busy}>Publish help page</Button>
+        <Button onClick={() => publish('publishReport')} isDisabled={!!busy}>Publish report now</Button>
+        {busy ? <Spinner size="small" /> : null}
+        <Text>{msg}</Text>
+      </Inline>
+      {result && result.error ? <SectionMessage appearance="error" title="Not published"><Text>{result.error}</Text></SectionMessage> : null}
+      {result && !result.error ? (
+        <SectionMessage appearance="success" title={result.updated ? 'Page updated' : 'Page created'}>
+          <Text>{result.title} (space {result.space})</Text>
+          {result.url ? <Text><Link href={result.url} openNewTab>Open the page in Confluence</Link></Text> : null}
+        </SectionMessage>
+      ) : null}
+    </Stack>
+  );
+};
+
 const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -91,11 +146,12 @@ const App = () => {
       <Stack space="space.200">
         <Heading size="large">PhishGuard</Heading>
         <Tabs id="admin-tabs">
-          <TabList><Tab>Overview</Tab><Tab>Allow / block lists</Tab><Tab>Automation</Tab><Tab>Test a message</Tab></TabList>
+          <TabList><Tab>Overview</Tab><Tab>Allow / block lists</Tab><Tab>Automation</Tab><Tab>Test a message</Tab><Tab>Confluence</Tab></TabList>
           <TabPanel><Box padding="space.200"><Overview stats={data.stats} /></Box></TabPanel>
           <TabPanel><Box padding="space.200"><Lists lists={data.lists} onSaved={() => {}} /></Box></TabPanel>
           <TabPanel><Box padding="space.200"><Settings settings={data.settings} onSaved={() => {}} /></Box></TabPanel>
           <TabPanel><Box padding="space.200"><Tester /></Box></TabPanel>
+          <TabPanel><Box padding="space.200"><ConfluencePages /></Box></TabPanel>
         </Tabs>
       </Stack>
     </Box>

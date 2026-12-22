@@ -3,3 +3,4 @@ export { handler } from './resolvers';
 export { onIssueEvent } from './triggers';
 export { checkLinks, scanThisRequest, listFlaggedRequests, securitySummary } from './rovo';
 export { onConnectionChange } from './graph';
+export { weeklyReport } from './confluence';
